@@ -150,8 +150,8 @@ Your GitHub Personal Access Token must have:
 
 ### Multi-Team User Behavior
 - Users in multiple teams are logged with a WARNING
-- The last team processed determines the final cost center assignment
-- Previous assignments are overwritten (users can only be in ONE cost center)
+- By default, the last team processed can overwrite a previous assignment because each user can belong to only one cost center.
+- With `--check-current-cost-center`, the CLI skips additions when the membership lookup finds the user in another cost center. Full-sync removals are separate. A failed membership lookup can still allow an assignment to proceed.
 
 ### Multi-Organization Support
 - Process teams from multiple organizations in a single run
@@ -236,7 +236,7 @@ teams:
 - Token doesn't have access to the organization
 
 ### Warning: "User X is in multiple teams"
-**This is expected**: The tool warns you when a user belongs to multiple teams. By default, users already in cost centers will be skipped to avoid conflicts. Use `--ignore-current-cost-center` if you need to move users between cost centers. Review these warnings in plan mode to understand assignment behavior.
+**This is expected**: The tool warns you when a user belongs to multiple teams. Review these warnings in plan mode. By default, apply mode can move users between cost centers. Add `--check-current-cost-center` to the apply command to check for other memberships before adding users.
 
 ## Best Practices
 

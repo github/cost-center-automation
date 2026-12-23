@@ -172,7 +172,7 @@ class TeamsCostCenterManager:
         Build complete team-to-members mapping with cost centers.
         
         IMPORTANT: Users can only belong to ONE cost center. If a user is in multiple teams,
-        assignment depends on their current cost center status (existing assignments are preserved by default).
+        the last team processed determines the proposed assignment. Membership checks happen during apply.
         
         Returns:
             Dict mapping cost_center -> list of (username, org, team_slug) tuples
