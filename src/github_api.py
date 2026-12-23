@@ -238,7 +238,7 @@ class GitHubCopilotManager:
                     # User is in a different cost center
                     existing_cost_center_name = existing_membership.get('cost_center_name', existing_membership.get('cost_center_id'))
                     users_in_other_cost_center.append((username, existing_cost_center_name))
-                    self.logger.info(f"Skipping {username} - already in cost center '{existing_cost_center_name}' (use --check-current-cost-center to override)")
+                    self.logger.info(f"Skipping {username} - already in cost center '{existing_cost_center_name}'")
                 else:
                     # User is not in any cost center, safe to add
                     users_to_add.append(username)

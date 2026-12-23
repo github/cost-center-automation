@@ -101,7 +101,7 @@ Set up GitHub Actions for automatic syncing every 6 hours - see [Automation](#au
 - Enterprise scope: Sync all teams across the enterprise
 - Automatic cost center creation with bracket notation naming
 - Full sync mode (removes users who left teams)
-- Single assignment (existing cost center assignments are preserved by default)
+- Single assignment per user (use `--check-current-cost-center` to check for existing membership before adding users)
 
 **Repository-Based Mode** (New!)
 - Assign repositories to cost centers based on custom properties
@@ -113,8 +113,7 @@ Set up GitHub Actions for automatic syncing every 6 hours - see [Automation](#au
 ### Additional Features
 - 🔄 **Plan/Apply execution**: Preview changes before applying
 - 📊 **Enhanced logging**: Real-time success/failure tracking
-- � **Smart user handling**: Skips users already in cost centers by default
-- ⚡ **Override option**: `--ignore-current-cost-center` to move users between cost centers
+- **Optional membership check**: Use `--check-current-cost-center` to skip users found in another cost center before adding them.
 - �🐳 **Container ready**: Dockerfile and docker-compose included
 - ⚙️ **Automation examples**: GitHub Actions, cron, and shell scripts
 - 🔧 **Auto-creation**: Automatic cost center creation (no manual UI setup)
@@ -391,8 +390,8 @@ python main.py --assign-cost-centers --mode apply
 # Apply without confirmation (automation)
 python main.py --create-cost-centers --assign-cost-centers --mode apply --yes
 
-# Move users between cost centers if needed
-python main.py --assign-cost-centers --ignore-current-cost-center --mode apply
+# Check for existing membership before adding users
+python main.py --assign-cost-centers --check-current-cost-center --mode apply
 
 # Incremental mode (only new users, for cron jobs)
 python main.py --assign-cost-centers --incremental --mode apply --yes
@@ -410,16 +409,16 @@ python main.py --teams-mode --assign-cost-centers --mode apply
 # Apply without confirmation (automation)
 python main.py --teams-mode --assign-cost-centers --mode apply --yes
 
-# Move users between cost centers if needed
-python main.py --teams-mode --assign-cost-centers --ignore-current-cost-center --mode apply
+# Check for existing membership before adding users
+python main.py --teams-mode --assign-cost-centers --check-current-cost-center --mode apply
 
 # Generate summary report
 python main.py --teams-mode --summary-report
 ```
 
 **Smart User Handling:**
-- By default, users already in cost centers are skipped to avoid conflicts
-- Use `--ignore-current-cost-center` to move users between cost centers
+- By default, assignments can move users because the CLI does not check membership in other cost centers.
+- Add `--check-current-cost-center` to skip users found in another cost center. This does not disable full-sync removals. A failed membership lookup can still allow an assignment to proceed.
 
 ### Cache Management (Performance Optimization)
 

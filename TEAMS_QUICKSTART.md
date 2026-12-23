@@ -83,7 +83,8 @@ teams:
 - ✅ Enterprise team sync (no need to list organizations)
 - ✅ Automatic cost center creation per team
 - ✅ Full sync mode (users removed when they leave teams)
-- ✅ Smart handling (skips users already in other cost centers)
+
+**Before applying changes**, note that the CLI can move users between cost centers by default. See Option 4 to enable membership checks.
 
 ## Step 4: Test Your Setup
 
@@ -170,17 +171,17 @@ teams:
     "mobile-android": "Engineering: Mobile"  # Multiple teams → same cost center
 ```
 
-### Option 4: Force Move Users Between Cost Centers
+### Option 4: Check Existing Membership Before Assignment
 
-If you need to move users from other cost centers:
+To skip users found in another cost center when adding team members, enable the membership check:
 
 ```yaml
 # In your workflow, change the run command to:
 run: |
-  python main.py --teams-mode --assign-cost-centers --mode apply --yes --ignore-current-cost-center
+  python main.py --teams-mode --assign-cost-centers --mode apply --yes --check-current-cost-center
 ```
 
-⚠️ **Use carefully:** This will move users from any existing cost center to match team membership.
+This check applies to additions. Full sync can still remove users who left a team. A failed membership lookup can still allow an assignment to proceed.
 
 ### Option 5: Custom Schedule
 
