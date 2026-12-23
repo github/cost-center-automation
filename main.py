@@ -44,7 +44,8 @@ def setup_signal_handlers():
         sys.exit(1)
     
     # Handle broken pipe (e.g., when piping to head, less, etc.)
-    signal.signal(signal.SIGPIPE, handle_broken_pipe)
+    if hasattr(signal, "SIGPIPE"):
+        signal.signal(signal.SIGPIPE, handle_broken_pipe)
     # Handle Ctrl+C
     signal.signal(signal.SIGINT, handle_interrupt)
 
